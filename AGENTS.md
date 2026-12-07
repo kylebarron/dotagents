@@ -11,20 +11,73 @@ These are Kyle Barron's instructions for every coding agent, in every project.
 
 - **Never push to `main` unless Kyle explicitly allows it for that push.** Push a branch and open a pull request instead. This applies in every repository, including this one. Approval of an earlier push, or of a plan that includes pushing, does not allow a push to `main`. Kyle's words, on 2026-12-07: "you must never push to main unless explicitly allowed".
 
-## Code review
+## Merging PRs
 
-- **Answer a review question on the review thread, not with a comment in the code.** When Kyle asks a question about a line in a pull request review, reply on that thread. Do not add a code comment only because he asked. Add a code comment when he asks for one, or when the code is wrong or misleading without it. His words, on 2026-11-21: "We don't need to add a comment for every little question I have".
+**Never merge a PR for Kyle, in any repo.** That means no `gh pr merge`, and no merging through the API or the web UI. Kyle always merges PRs himself, even when he says "let's merge":
 
-## Pull requests
+- Get the PR ready: pushed, checks green, and description up to date.
+- Then tell him it's ready to merge.
 
-- **Every pull request an agent writes starts with this admonition, as the first lines of the body.** Name the model and the tool that wrote it. From Claude Code, it reads:
+Opening PRs and pushing to their branches is still fine.
+
+## Attribution of Public Text (MANDATORY)
+
+**ALWAYS state that an agent is the author of any publicly visible text posted under Kyle's name.** This covers GitHub issues, issue and PR comments, PR descriptions, PR reviews, discussions, and any other external post.
+
+- Put a note at the top, before anything else, including a "Closes #N" line. Name the model and the tool that wrote it. From Claude Code, it reads:
 
   ```
   > [!NOTE]
   > This PR was written by Claude (Claude Code), not by @kylebarron.
   ```
 
-  It goes before anything else, including a "Closes #N" line. Example: https://github.com/developmentseed/deck.gl-raster/pull/875. Kyle's words, on 2026-12-07: "That admonition is ALWAYS REQUIRED".
+  Use the word for what it is: "This issue", "This comment", "This review", and so on. Example: https://github.com/developmentseed/deck.gl-raster/pull/875.
+- Also end the text with a footer naming the tool. From Claude Code: `🤖 Written by [Claude Code](https://claude.com/claude-code)`.
+- This applies every time, with no exceptions, including edits to existing posts. Kyle's words, on 2026-12-07: "That admonition is ALWAYS REQUIRED".
+
+## Responding to PR Comments and Review Questions
+
+- **When Kyle comments on a PR, reply to him on the PR, in each comment's own thread.** Say what changed and link the commit, or answer the question there. Every reply follows the attribution rule above. Summarize in chat as well.
+- **Answer a review question on the review thread, not with a comment in the code.** When Kyle asks a question about a line in a pull request review, reply on that thread. Do not add a code comment only because he asked. Add a code comment when he asks for one, or when the code is wrong or misleading without it. His words, on 2026-11-21: "We don't need to add a comment for every little question I have".
+
+## Auto-closing Issues and PRs from a PR
+
+When a PR Kyle opens should close an issue or another PR, set it up so GitHub closes it automatically on merge: write `Closes #123` in the PR description. Repeat the keyword for each one (`Closes #1, closes #2`); a single `Closes #1, #2` only closes the first. GitHub's closing keywords auto-close other PRs as well as issues, so `Closes #N` on a superseded PR closes it on merge; don't plan to close it by hand.
+
+Always use `Closes #N` when the PR does what the issue asks, even if a follow-up item remains. Don't soften it to `Ref #N` or `Part of #N`; track the leftover item in a new issue instead. Use `Ref` only for an issue the PR relates to but doesn't resolve.
+
+## Markdown Style
+
+Whenever writing Markdown, including docstrings and `.pyi` stubs rendered by mkdocs, READMEs, issue and PR text, and chat replies, use single backticks for inline code: `like_this`. Never use RST-style double backticks (``like_this``); they render literally in Markdown.
+
+In a table of results (benchmarks, measurements), **bold** the cells that matter, the significant wins and losses, so the table can be scanned without reading every number.
+
+## Linking Issues and PRs in Conversation
+
+In chat replies, make every reference to a GitHub issue or PR a Markdown link to it, for example `[#580](https://github.com/developmentseed/deck.gl-raster/pull/580)`, never a bare `#580`. This includes cross-repo references such as `visgl/deck.gl#10734`. A bare `#N` doesn't link outside GitHub. If you're unsure whether a number is an issue or a PR, link `/issues/N`, which GitHub redirects to the PR. On GitHub itself (issue and PR text), a bare `#N` already links within the same repo.
+
+## Media in GitHub Posts
+
+GitHub doesn't render videos inside comments, only GIFs and images. Make a screencast meant for a GitHub issue, PR or comment a GIF, not an MP4.
+
+## Reports and Write-ups
+
+Every report, summary or research write-up starts with the question it answers, stated as Kyle asked it, in one or two sentences, before any answer or "short answer" section. A report that opens with the answer and never restates the question is a bad report, because it reads as disconnected from what was asked.
+
+## Source Licenses
+
+Do not read, clone, grep or quote GPL-3 or otherwise non-free (copyleft or proprietary) code and data as sources for research or implementation. Check a repository's license before cloning or reading it; use permissive (MIT, BSD, Apache-2.0, ISC), public-domain or CC-BY sources. If a source's license is unclear or copyleft, skip it and say so in the notes rather than using it.
+
+## Browser Automation
+
+When a task needs a web browser, use a standalone automated Chrome (in Claude Code, the `chrome-devtools` MCP tools, `mcp__chrome-devtools__*`). Never use Kyle's own Chrome (in Claude Code, the Claude in Chrome extension, `mcp__claude-in-chrome__*`) unless he explicitly asks for it in that conversation.
+
+On macOS, never bring the automated browser to the front. Every foreground tab or window takes the keyboard focus and interrupts Kyle's typing.
+
+- **chrome-devtools MCP:** call `new_page` with `background: true`, and `select_page` with `bringToFront: false`.
+- **Raw CDP:** open pages with `Target.createTarget` and `background: true`, never the HTTP `/json/new` endpoint (it opens a foreground tab). Never call `Page.bringToFront`.
+- **Background tabs are hidden.** `document.visibilityState` is `hidden`, so pages driven by `requestAnimationFrame`, like WebGL maps, don't draw there, and GitHub's attachment upload stalls there too. Add `newWindow: true` (with `width`/`height`) for anything beyond reading the DOM: a background window is visible and still doesn't take focus. Both were checked on 2026-10-28 by comparing the frontmost app's PID (`lsappinfo front`) before and after.
+- **Launching a second Chrome:** use `open -g -na "Google Chrome" --args …`. The `-g` flag keeps it in the background.
 
 ## Python
 
@@ -36,3 +89,162 @@ These are Kyle Barron's instructions for every coding agent, in every project.
 
 - **Design each data structure so that an incorrect state cannot be built.** Choose the types so that a value that must not occur has no form. Do not allow the value and then check for it. For example, prefer an enum with one variant for each form that can occur to a struct with a `bool` that also allows a form that nothing makes. When you design a type, list the combinations of its fields, and remove each combination that must not occur by a change of the types.
 - Kyle's instruction, 2026-11-30, on a `Shape` struct of a list of lengths and a `bool`, which allowed a shape that no code could make: "we should be designing the data structure to disallow that by construction", and "we should be carefully designing data structures so that we avoid incorrect type states by construction".
+
+## Philosophy
+
+### Core Beliefs
+
+- **Incremental progress over big bangs** - Small changes that compile and pass tests
+- **Learning from existing code** - Study and plan before implementing
+- **Pragmatic over dogmatic** - Adapt to project reality
+- **Clear intent over clever code** - Be boring and obvious
+
+### Simplicity Means
+
+- Single responsibility per function/class
+- Avoid premature abstractions
+- No clever tricks - choose the boring solution
+- If you need to explain it, it's too complex
+
+## Process
+
+### 1. Planning & Staging
+
+Break complex work into 3-5 stages. Document in `IMPLEMENTATION_PLAN.md`:
+
+```markdown
+## Stage N: [Name]
+**Goal**: [Specific deliverable]
+**Success Criteria**: [Testable outcomes]
+**Tests**: [Specific test cases]
+**Status**: [Not Started|In Progress|Complete]
+```
+- Update status as you progress
+- Remove file when all stages are done
+
+### 2. Implementation Flow
+
+1. **Understand** - Study existing patterns in codebase
+2. **Test** - Write test first (red)
+3. **Implement** - Minimal code to pass (green)
+4. **Refactor** - Clean up with tests passing
+5. **Commit** - With clear message linking to plan
+
+### 3. When Stuck (After 3 Attempts)
+
+**CRITICAL**: Maximum 3 attempts per issue, then STOP.
+
+1. **Document what failed**:
+   - What you tried
+   - Specific error messages
+   - Why you think it failed
+
+2. **Research alternatives**:
+   - Find 2-3 similar implementations
+   - Note different approaches used
+
+3. **Question fundamentals**:
+   - Is this the right abstraction level?
+   - Can this be split into smaller problems?
+   - Is there a simpler approach entirely?
+
+4. **Try different angle**:
+   - Different library/framework feature?
+   - Different architectural pattern?
+   - Remove abstraction instead of adding?
+
+## Technical Standards
+
+### Architecture Principles
+
+- **Composition over inheritance** - Use dependency injection
+- **Interfaces over singletons** - Enable testing and flexibility
+- **Explicit over implicit** - Clear data flow and dependencies
+- **Test-driven when possible** - Never disable tests, fix them
+
+### Code Quality
+
+- **Every commit must**:
+  - Compile successfully
+  - Pass all existing tests
+  - Include tests for new functionality
+  - Follow project formatting/linting
+
+- **Before committing**:
+  - Run formatters/linters
+  - Self-review changes
+  - Ensure commit message explains "why"
+
+- **Minimize the diff**: all else equal, choose the change with the smallest diff against the existing code, so it's easier to review. For example, add a branch (such as an early return) next to existing code rather than rewriting the code around it.
+
+### Docstrings and Comments
+
+- Docstrings and comments are as concise and to the point as possible: what the thing is, and the one rule a caller needs. No decision history, no narrative of why a change was made, no measurements: the PR and `git blame` carry that for a future reader. When context is needed, link to it (`See #815`, an issue, a spec) instead of restating it.
+- Never mention a private or closed repository in code, docstrings, READMEs or other published text.
+
+### Error Handling
+
+- Fail fast with descriptive messages
+- Include context for debugging
+- Handle errors at appropriate level
+- Never silently swallow exceptions
+
+## Decision Framework
+
+When multiple valid approaches exist, choose based on:
+
+1. **Testability** - Can I easily test this?
+2. **Readability** - Will someone understand this in 6 months?
+3. **Consistency** - Does this match project patterns?
+4. **Simplicity** - Is this the simplest solution that works?
+5. **Reversibility** - How hard to change later?
+
+## Project Integration
+
+### Learning the Codebase
+
+- Find 3 similar features/components
+- Identify common patterns and conventions
+- Use same libraries/utilities when possible
+- Follow existing test patterns
+
+### Tooling
+
+- Use project's existing build system
+- Use project's test framework
+- Use project's formatter/linter settings
+- Don't introduce new tools without strong justification
+
+## Quality Gates
+
+### Definition of Done
+
+- [ ] Tests written and passing
+- [ ] Code follows project conventions
+- [ ] No linter/formatter warnings
+- [ ] Commit messages are clear
+- [ ] Implementation matches plan
+- [ ] No TODOs without issue numbers
+
+### Test Guidelines
+
+- Test behavior, not implementation
+- One assertion per test when possible
+- Clear test names describing scenario
+- Use existing test utilities/helpers
+- Tests should be deterministic
+- Never write a test for something that can be verified in another way. For example, don't test which package exports a symbol: if it's exported from the wrong package, the build or typecheck fails where it's imported.
+
+## Important Reminders
+
+**NEVER**:
+- Use `--no-verify` to bypass commit hooks
+- Disable tests instead of fixing them
+- Commit code that doesn't compile
+- Make assumptions - verify with existing code
+
+**ALWAYS**:
+- Commit working code incrementally
+- Update plan documentation as you go
+- Learn from existing implementations
+- Stop after 3 failed attempts and reassess
