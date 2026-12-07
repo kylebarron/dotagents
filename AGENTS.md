@@ -5,7 +5,11 @@ These are Kyle Barron's instructions for every coding agent, in every project.
 ## This file is public
 
 - **This file is published at https://github.com/kylebarron/dotagents. Write in it only what anyone may read.** Do not put in it the names of clients or employers other than Development Seed, the names of private repositories, internal hostnames or URLs, the names of people other than Kyle, email addresses, credentials, or details of unreleased work. Write each rule as a general practice, not as a note about one project. A rule that needs private details belongs in that project's own instructions or memory, not here.
-- When Kyle asks to save a rule that applies to every project, add it to this file.
+- When Kyle asks to save a rule that applies to every project, add it to this file, on a branch, and open a pull request for it.
+
+## Git
+
+- **Never push to `main` unless Kyle explicitly allows it for that push.** Push a branch and open a pull request instead. This applies in every repository, including this one. Approval of an earlier push, or of a plan that includes pushing, does not allow a push to `main`. Kyle's words, on 2026-12-07: "you must never push to main unless explicitly allowed".
 
 ## Code review
 
