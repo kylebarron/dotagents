@@ -50,6 +50,10 @@ mkdir -p ~/.codex
 ln -s ~/github/kylebarron/dotagents/AGENTS.md ~/.codex/AGENTS.md
 ```
 
+## Changing the instructions
+
+Agents change `AGENTS.md` on a branch and open a pull request. A merged change reaches each machine at its next Claude Code session through the `SessionStart` hook.
+
 ## Keeping it public
 
 The repository is public. `AGENTS.md` tells agents to write only public information in it, and GitHub push protection rejects pushes that contain known kinds of secrets.
