@@ -10,6 +10,7 @@ These are Kyle Barron's instructions for every coding agent, in every project.
 ## Git
 
 - **Never push to `main` unless Kyle explicitly allows it for that push.** Push a branch and open a pull request instead. This applies in every repository, including this one. Approval of an earlier push, or of a plan that includes pushing, does not allow a push to `main`. Kyle's words, on 2026-12-07: "you must never push to main unless explicitly allowed".
+- **Make every stack of PRs a `gh stack`.** When one PR builds on another, link them into a stack on GitHub with the `gh stack` extension of the GitHub CLI (`github/gh-stack`). Use `gh stack init` and `gh stack submit` for new branches, and `gh stack link` for PRs that exist already. A chain of PRs that only have the branch below as their base is not a stack on GitHub. Read `gh stack --help` before the first use in a session. Kyle's words, on 2026-12-08: "ensure that you're always creating pr stacks as a gh stack".
 
 ## Merging PRs
 
