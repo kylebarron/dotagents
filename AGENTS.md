@@ -90,6 +90,28 @@ When the model of the session is Claude Fable, start each background agent or su
 - **Every Python environment is a uv project with `pyproject.toml` and `uv.lock`.** Run things in it with `uv run`.
 - Kyle's instruction, 2026-11-22: "you must always use https://peps.python.org/pep-0723/ for any one-off python scripts. they must always contain the libraries that the script uses ... For any python environment it must always use uv with `pyproject.toml` and `uv.lock`."
 
+## Rust
+
+These rules are from Kyle's reviews of Rust code. A rule of the project comes first where the two differ.
+
+- **Use Rust names in Rust code, not the names of a binding.** A type is `DataType` and its accessor is `data_type()`, as in Arrow, also when the Python binding has an attribute `dtype`. Look in an established crate of the domain for a name before you choose one. Kyle's words, on 2026-11-19: "The core rust code should be Rust-forward."
+- **Prefer a full word to an abbreviation in the name of a type.** Write `BinaryOperator`, not `BinaryOp`.
+- **Follow the standard Rust constructs and names.** A constructor that can fail is `try_new`, and a conversion that can fail is `TryFrom`. Kyle's words, on 2026-11-19: "Any fallible constructor should be called `try_new`. We must always follow standard Rust constructs and nomenclature like this".
+- **Write a state machine as an enum.** Each state is a variant, and a variant holds the data of its state. Do not use a `bool` or a number for the state.
+- **Give a name to each part of a value that has two parts or more.** Use a struct with named fields, and not a tuple or an alias of a tuple. Name the fields of an enum variant where their order is not plain, as in `Select { condition, if_true, if_false }`.
+- **Put the error types of a crate in one file, `error.rs`.**
+- **End the name of an error helper with `_err`.** A reader then sees at each call that the value is an error.
+- **Do not change the representation of a type to make a derive possible.** Keep the natural field, write the impl by hand, and say in a `//` comment why it is not derived.
+- **Write a doc comment on each item, and on each private item too.** One short line is enough. The lint `clippy::missing_docs_in_private_items` checks the rule. Kyle's words, on 2026-11-20: "Even for internal structs we should still have docstrings so we know what's going on".
+- **Put the constructors first in an `impl` block.** Kyle's words, on 2026-11-20: "Constructors should always be ordered first; the first method of any `impl`".
+- **Keep the variants of a large enum in alphabetical order,** and the arms of a `match` on it in the same order. Kyle's words, on 2026-11-20: "For any large enums we should try to keep alphabetical ordering".
+- **Write `vec![]`, not `Vec::new()`.**
+- **Give the type of a new collection with a turbofish, not on the binding.** Write `let mut ids = HashMap::<String, usize>::new();`. Where the compiler infers the type, write neither.
+- **Call `expect` or `unwrap` only where a failure shows a broken invariant of the code.** Return a runtime error or a user error to the caller, such as the error of an encoder, a parser or I/O. Kyle's words, on 2026-11-20: "using .expect() or .unwrap() for internal errors is acceptable when a failure indicates a broken code invariant rather than a runtime or user error."
+- **Prefer a method of `Option` or `Result` to a `match` on it,** such as `unwrap_or_else`, where it reads cleaner.
+- **Keep each dependency list of a `Cargo.toml` in alphabetical order.**
+- **In pyo3, return a Rust type and let pyo3 convert it.** Make a pyo3 type by hand only where the conversion gives another Python type than the one that you want, and say why in a `//` comment. Kyle's words, on 2026-11-21: "In general we should always use the built-in serialization for cleanliness instead of manual conversions into pyo3 types."
+
 ## Design
 
 - **Design each data structure so that an incorrect state cannot be built.** Choose the types so that a value that must not occur has no form. Do not allow the value and then check for it. For example, prefer an enum with one variant for each form that can occur to a struct with a `bool` that also allows a form that nothing makes. When you design a type, list the combinations of its fields, and remove each combination that must not occur by a change of the types.
