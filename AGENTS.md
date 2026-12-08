@@ -117,6 +117,21 @@ Kyle has no experience of UI design, so his review does not find a weak UI. The 
 - These rules follow ["LLM UI Smells"](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb), which gives the reason for each mark.
 - Kyle's words, on 2026-12-08: "I'd like for all of my UIs built to be not obviously vibe coded slop. Though on the other hand I don't have UI experience myself." And, of a page with controls that an agent wrote by hand: "I do not want us to be building controls by hand."
 
+## Frontend Code
+
+These rules are for the code of a web page or an app, such as an example, a playground or a widget. Kyle has no frontend experience, so say in the report where a rule did not fit the project.
+
+- **Separate the code that shows the page from the code that does the work.** A component says what the page looks like. A logic module is plain TypeScript: it reads and parses data, runs a computation, or holds the states of a process. A logic module imports no React and no component. Then a test runs the logic with no browser, and the UI can change with no change to the logic.
+- **Put the two kinds in different directories.** Do not put `.tsx` files and `.ts` files together in one flat `src/`. If the project has no layout of its own, use this one:
+  - `src/main.tsx` mounts the app, and `src/app.tsx` lays out the page.
+  - `src/components/` has the components, one in each file.
+  - `src/hooks/` has the React hooks that connect a component to the logic.
+  - Each topic of the logic has a directory with its name, such as `src/datasets/`, with plain `.ts` files.
+- **Use `.tsx` only for a file that has JSX.** The extension then tells a reader which kind of file it is.
+- **Keep a component small.** A component takes props and reports events. When a component holds much state or many effects, move them into a hook. When a file has several components, give each one its own file. A component file of more than about 200 lines is a sign that it needs a split.
+- **Name each file in kebab-case,** such as `param-controls.tsx`. The component in the file has a name in PascalCase.
+- Kyle's words, on 2026-12-08, of an app with `.tsx` and `.ts` files in one `src/`: "This feels like a code smell; I feel like we should have a cleaner organization that probably separates visual UI structure (which I imagine are most of the files ending in `tsx`) from the underlying non-UI business logic of the app". And: "I think we should develop better rules for the organization of frontend code".
+
 ## Philosophy
 
 ### Core Beliefs
