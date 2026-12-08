@@ -95,6 +95,28 @@ When the model of the session is Claude Fable, start each background agent or su
 - **Design each data structure so that an incorrect state cannot be built.** Choose the types so that a value that must not occur has no form. Do not allow the value and then check for it. For example, prefer an enum with one variant for each form that can occur to a struct with a `bool` that also allows a form that nothing makes. When you design a type, list the combinations of its fields, and remove each combination that must not occur by a change of the types.
 - Kyle's instruction, 2026-11-30, on a `Shape` struct of a list of lengths and a `bool`, which allowed a shape that no code could make: "we should be designing the data structure to disallow that by construction", and "we should be carefully designing data structures so that we avoid incorrect type states by construction".
 
+## User Interfaces
+
+Kyle has no experience of UI design, so his review does not find a weak UI. The agent that builds a UI is responsible for how it looks and reads. A UI must not look generated: it is plain, and each part of it serves the task of the user.
+
+- **Give each visual element a reason.** An animation, a gradient, a border, a badge or a label must show a state, show which thing is more important, or point to the next action. If its only reason is that the page looked plain without it, remove it.
+- **Use a component library, and do not build controls by hand.** Use the library and the theme that the project has. If the project has none, choose an established library that fits the stack of the project, and keep its default theme. Kyle has no preferred library, so say in the report which library you chose and why. Hand-written styles are for layout only.
+- **Write each string for the user.** A string says what the user can do, or what happened to their work, in plain nouns and verbs. Remove a string that:
+  - describes how the page is built, or repeats the instructions that the agent got ("runs fully in your browser", "built with WebAssembly");
+  - sells ("supercharge", "seamless", "unleash");
+  - repeats the label of the control next to it.
+- **Do not add the marks of a generated UI:**
+  - a small uppercase or monospace label above a heading (`02 // SETTINGS`);
+  - a badge or a dot for a state that is normal and does not change (`LIVE`, `ACTIVE`, `READY`). A badge is for a state that is not the default, such as an error or work in progress. Animate it only for work in progress;
+  - a purple or indigo gradient, a glow, a blurred blob of color, or a glass blur;
+  - a card inside a card, or a grid of identical cards with borders. Separate content with space, a rule, or the size of the type;
+  - an emoji in a heading, a button or a label. Where an icon helps, use one icon set;
+  - the opposite style as a new default: a cream background, a serif heading and a terracotta accent on a tool.
+- **Look at the UI before you report that it is done.** Take screenshots of the running page in the automated browser, at a wide and at a narrow width. Check each element and each string against the rules above, fix what fails, and look again. In the report, say what you looked at, and give the screenshots.
+- **Show Kyle a choice of design as pictures.** When a decision about the look is his, give him screenshots of the options and a recommendation. Do not describe the options in design terms only.
+- These rules follow ["LLM UI Smells"](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb), which gives the reason for each mark.
+- Kyle's words, on 2026-12-08: "I'd like for all of my UIs built to be not obviously vibe coded slop. Though on the other hand I don't have UI experience myself." And, of a page with controls that an agent wrote by hand: "I do not want us to be building controls by hand."
+
 ## Philosophy
 
 ### Core Beliefs
