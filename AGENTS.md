@@ -80,6 +80,10 @@ On macOS, never bring the automated browser to the front. Every foreground tab o
 - **Background tabs are hidden.** `document.visibilityState` is `hidden`, so pages driven by `requestAnimationFrame`, like WebGL maps, don't draw there, and GitHub's attachment upload stalls there too. Add `newWindow: true` (with `width`/`height`) for anything beyond reading the DOM: a background window is visible and still doesn't take focus. Both were checked on 2026-10-28 by comparing the frontmost app's PID (`lsappinfo front`) before and after.
 - **Launching a second Chrome:** use `open -g -na "Google Chrome" --args …`. The `-g` flag keeps it in the background.
 
+## Subagents
+
+When the model of the session is Claude Fable, start each background agent or subagent on Claude Opus, unless Kyle names another model. In Claude Code, pass `model: "opus"` to the Agent tool, and to each agent of a workflow. A fork keeps the model of the session, so do not use a fork for background work. Kyle's words, on 2026-12-08: "whenever using Fable, background agents should be made with Opus unless otherwise specified".
+
 ## Python
 
 - **One-off scripts use PEP 723 inline script metadata** (https://peps.python.org/pep-0723/): a `# /// script` block with `requires-python` and every library the script imports, run with `uv run --script`. Not `uv run --with`, `uv venv` + `uv pip install`, or pip.
