@@ -100,7 +100,7 @@ When the model of the session is Claude Fable, start each background agent or su
 Kyle has no experience of UI design, so his review does not find a weak UI. The agent that builds a UI is responsible for how it looks and reads. A UI must not look generated: it is plain, and each part of it serves the task of the user.
 
 - **Give each visual element a reason.** An animation, a gradient, a border, a badge or a label must show a state, show which thing is more important, or point to the next action. If its only reason is that the page looked plain without it, remove it.
-- **Use a component library, and do not build controls by hand.** Use the library and the theme that the project has. If the project has none, use the library that Kyle's related projects use (the examples of deck.gl-raster use Chakra UI), and keep its default theme. Hand-written styles are for layout only.
+- **Use a component library, and do not build controls by hand.** Use the library and the theme that the project has. If the project has none, choose an established library that fits the stack of the project, and keep its default theme. Kyle has no preferred library, so say in the report which library you chose and why. Hand-written styles are for layout only.
 - **Write each string for the user.** A string says what the user can do, or what happened to their work, in plain nouns and verbs. Remove a string that:
   - describes how the page is built, or repeats the instructions that the agent got ("runs fully in your browser", "built with WebAssembly");
   - sells ("supercharge", "seamless", "unleash");
