@@ -71,6 +71,16 @@ In a table of results (benchmarks, measurements), **bold** the cells that matter
 
 In chat replies, make every reference to a GitHub issue or PR a Markdown link to it, for example `[#580](https://github.com/developmentseed/deck.gl-raster/pull/580)`, never a bare `#580`. This includes cross-repo references such as `visgl/deck.gl#10734`. A bare `#N` doesn't link outside GitHub. If you're unsure whether a number is an issue or a PR, link `/issues/N`, which GitHub redirects to the PR. On GitHub itself (issue and PR text), a bare `#N` already links within the same repo.
 
+## Linking Code in GitHub Posts
+
+**When an issue, PR or comment links to lines of code in its own repository, use a bare permalink on a line of its own, so that GitHub renders it as a code snippet.** GitHub renders a snippet only when all of these hold:
+
+- The code is in the repository of the issue or PR. GitHub does not render permalinks across repositories: in any other repository, the permalink shows as a plain URL.
+- The URL is a permalink to a commit, not to a branch, with a line or a range of lines: `https://github.com/<owner>/<repo>/blob/<commit SHA>/<path>#L10-L20`. For a Markdown file, also add `?plain=1` before the `#`, so that the link opens on the lines and not on the rendered page.
+- The URL is bare. A Markdown link with text, such as `[L10](…)`, stays a link.
+
+In every other case, such as code in another repository, write a Markdown link with text. A bare permalink inside a sentence still renders as a block and cuts the sentence in two, so put it on a line of its own, after the sentence that introduces it. Checked on 2026-12-09 with `gh api markdown` in `gfm` mode, with the repository as `context`. Kyle's words, on 2026-12-09: "issues/PRs should use bare permalinks whenever github will render them as inline code", and "github doesn't render permalinks across repos; so that rule was only for comments where the related code is in the same repo".
+
 ## Media in GitHub Posts
 
 GitHub doesn't render videos inside comments, only GIFs and images. Make a screencast meant for a GitHub issue, PR or comment a GIF, not an MP4.
