@@ -269,6 +269,17 @@ Break complex work into 3-5 stages. Document in `IMPLEMENTATION_PLAN.md`:
 
 - Docstrings and comments are as concise and to the point as possible: what the thing is, and the one rule a caller needs. No decision history, no narrative of why a change was made, no measurements: the PR and `git blame` carry that for a future reader. When context is needed, link to it (`See #815`, an issue, a spec) instead of restating it.
 - Never mention a private or closed repository in code, docstrings, READMEs or other published text.
+- **Do not write what a reader of the language expects already,** such as that a comparison gives a boolean, how an object behaves in Python, or what the name of an argument says. Kyle's words, on 2026-11-30: "I'm not sure we need these sentences. That's how you would normally expect Python objects to work, right?"
+- **Write "row-major order (C order)",** and not "row-major" alone. Kyle's words, on 2026-11-23: "when you say row-major you should also say C-order".
+
+### Readability
+
+- **Give a number a name that says what it means.** A bit pattern, a mask or a limit is a named constant at the top of the file, with a doc comment. Take the value from the standard library where it has one, such as `u8::BITS` or `f32::INFINITY.to_bits()`. Kyle's words, on 2026-11-24: "In general we should choose top-level const names for readability over magic numbers in code".
+- **Write a large number as what it means, and not as its digits.** Write `2 ** 32 - 1`, `u32::MAX` or "the largest `u32`", in code, in a comment, in a doc and in a test. Where a constant has the number, use the constant. Kyle's words, on 2026-12-07: "Instead of writing big integers, always write the semantic meaning of it".
+- **Do not make a top-level constant for a plain value that is used one time.** Kyle's words, on 2026-12-08: "These don't feel like they necessarily need to be top-level constants."
+- **Put a one-line comment on each arm of a `match` or a `switch` whose arms are the cases of a rule.** Kyle's words, on 2026-11-30: "let's have a one-line comment on each of these cases".
+- **Put an empty line between the steps of a function:** before a comment that follows code, and after a block in braces that a statement follows. Kyle's words, on 2026-11-20: "I like to have a little bit of whitespace in a program", and on 2026-11-30: "I don't have a hard and fast rule but I feel like around a bracketed block is a good time to have a whitespace line".
+- **In TypeScript, write a constant table as a plain object with `as const`,** and not as a `Map`. Kyle's words, on 2026-11-24: "Do we need it as a `Map`? Can we just have `as const`".
 
 ### Error Handling
 
@@ -322,6 +333,8 @@ When multiple valid approaches exist, choose based on:
 - Use existing test utilities/helpers
 - Tests should be deterministic
 - Never write a test for something that can be verified in another way. For example, don't test which package exports a symbol: if it's exported from the wrong package, the build or typecheck fails where it's imported.
+- Do not test a dependency. Test the structure that the code builds, and not the bytes that a serialization library writes for it. Kyle's words, on 2026-11-21: "We can probably assume that msgpack's serialization and deserialization are valid".
+- Name a test for what it tests, and not for the dataset of its example.
 
 ## Important Reminders
 
