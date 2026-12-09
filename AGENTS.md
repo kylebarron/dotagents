@@ -102,6 +102,8 @@ When the model of the session is Claude Fable, start each background agent or su
 
 - **One-off scripts use PEP 723 inline script metadata** (https://peps.python.org/pep-0723/): a `# /// script` block with `requires-python` and every library the script imports, run with `uv run --script`. Not `uv run --with`, `uv venv` + `uv pip install`, or pip.
 - **Every Python environment is a uv project with `pyproject.toml` and `uv.lock`.** Run things in it with `uv run`.
+- **In a project that has Python tooling already, write a helper script or a build script in Python,** and not in JavaScript. A hook of the package manager can run it with `uv run --script`. In a project that has only JavaScript, a script in JavaScript is fine, because it needs no second toolchain. Kyle's words, on 2026-12-08, of a `.mjs` script in a project with Rust, Python and JavaScript: "I'd generally prefer that these kind of scripts are in Python rather than JS". And of a rule for every project: "Sometimes it's simplest for a JS project to have a JS based script".
+- **Give each Python function type hints, but not a test function.** Annotate each argument and the return type. A helper of the tests has type hints. Kyle's words, on 2026-11-25: "All Python functions should have type hints", and then: "test functions are the primary if not only type of function in the codebase that doesn't need a type declared".
 - Kyle's instruction, 2026-11-22: "you must always use https://peps.python.org/pep-0723/ for any one-off python scripts. they must always contain the libraries that the script uses ... For any python environment it must always use uv with `pyproject.toml` and `uv.lock`."
 
 ## Every Language
@@ -313,6 +315,7 @@ When multiple valid approaches exist, choose based on:
 - Use project's test framework
 - Use project's formatter/linter settings
 - Don't introduce new tools without strong justification
+- **Do not make a directory for one project in the home directory of the user.** Put the build tools of a project in the project, in a directory that git ignores. A large download that other projects can share goes where its tool puts it by default. Kyle's words, on 2026-12-08, of build tools in a cache directory with the name of the project: "I'm a little meh on having the build tools go into `~`. Should they go into a project dir cache instead?"
 
 ## Quality Gates
 
