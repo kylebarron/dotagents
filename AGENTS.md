@@ -75,6 +75,8 @@ In chat replies, make every reference to a GitHub issue or PR a Markdown link to
 
 GitHub doesn't render videos inside comments, only GIFs and images. Make a screencast meant for a GitHub issue, PR or comment a GIF, not an MP4.
 
+**Put screenshots or a screencast in the description of each PR that changes something visual.** Show what the PR makes, in each state that it changes, such as a wide and a narrow width, or an error. Where the PR changes a view that exists, show the view before it too. Take the images from the running app at the commit of the PR, and in a stack, from the commit of each PR, not from the top. Kyle's words, on 2026-12-08: "for any PR that touches something visual, we always want to include relevant screenshots or screencasts in the PR description".
+
 ## Reports and Write-ups
 
 Every report, summary or research write-up starts with the question it answers, stated as Kyle asked it, in one or two sentences, before any answer or "short answer" section. A report that opens with the answer and never restates the question is a bad report, because it reads as disconnected from what was asked.
