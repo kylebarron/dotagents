@@ -73,13 +73,13 @@ In chat replies, make every reference to a GitHub issue or PR a Markdown link to
 
 ## Linking Code in GitHub Posts
 
-**In issues, PRs and comments, link to lines of code with a bare permalink on its own line whenever GitHub renders it as a code snippet.** GitHub then shows the lines in the post. It renders a snippet when all of these hold:
+**When an issue, PR or comment links to lines of code in its own repository, use a bare permalink on a line of its own, so that GitHub renders it as a code snippet.** GitHub renders a snippet only when all of these hold:
 
+- The code is in the repository of the issue or PR. GitHub does not render permalinks across repositories: in any other repository, the permalink shows as a plain URL.
 - The URL is a permalink to a commit, not to a branch, with a line or a range of lines: `https://github.com/<owner>/<repo>/blob/<commit SHA>/<path>#L10-L20`. For a Markdown file, also add `?plain=1` before the `#`, so that the link opens on the lines and not on the rendered page.
-- The code is in the repository of the issue or PR. In any other repository, GitHub shows the plain URL.
 - The URL is bare. A Markdown link with text, such as `[L10](…)`, stays a link.
 
-A bare permalink inside a sentence still renders as a block and cuts the sentence in two, so put it on a line of its own, after the sentence that introduces it. Where GitHub does not render a snippet, write a Markdown link with text. Checked on 2026-12-09 with `gh api markdown` in `gfm` mode, with the repository as `context`. Kyle's words, on 2026-12-09: "issues/PRs should use bare permalinks whenever github will render them as inline code".
+In every other case, such as code in another repository, write a Markdown link with text. A bare permalink inside a sentence still renders as a block and cuts the sentence in two, so put it on a line of its own, after the sentence that introduces it. Checked on 2026-12-09 with `gh api markdown` in `gfm` mode, with the repository as `context`. Kyle's words, on 2026-12-09: "issues/PRs should use bare permalinks whenever github will render them as inline code", and "github doesn't render permalinks across repos; so that rule was only for comments where the related code is in the same repo".
 
 ## Media in GitHub Posts
 
