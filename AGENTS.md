@@ -22,6 +22,7 @@ These are Kyle Barron's instructions for every coding agent, in every project.
 
 - Get the PR ready: pushed, checks green, and description up to date.
 - Then tell him it's ready to merge.
+- **Mark a PR as a draft while a change to it is in work.** When a review comment or a finding leads to a new commit, convert the PR to a draft before the work starts. Mark it ready for review again when the commit is pushed, the checks are green and the description is up to date. A PR that shows as ready is ready to merge. Kyle's words, on 2026-12-09: "it would be nice to put the PR into draft mode while the agent is working on a new commit, and take it out of draft mode when the commit is pushed and the PR is ready for merge. Otherwise I could've missed the fact that the PR was not merge ready".
 
 Opening PRs and pushing to their branches is still fine.
 
