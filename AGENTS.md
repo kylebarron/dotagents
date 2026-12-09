@@ -128,9 +128,9 @@ These rules are for the code of a web page or an app, such as an example, a play
   - `src/hooks/` has the React hooks that connect a component to the logic.
   - Each topic of the logic has a directory with its name, such as `src/datasets/`, with plain `.ts` files.
 - **Use `.tsx` only for a file that has JSX.** The extension then tells a reader which kind of file it is.
-- **Keep a component small.** A component takes props and reports events. When a component holds much state or many effects, move them into a hook. When a file has several components, give each one its own file. A component file of more than about 200 lines is a sign that it needs a split.
+- **Keep a component small.** A component takes props and reports events. When a component holds much state or many effects, move them into a hook. When a file has several components, give each one its own file. Split a component by what it does, so that one component has one job. No number of lines says that a file is too large.
 - **Name each file in kebab-case,** such as `param-controls.tsx`. The component in the file has a name in PascalCase.
-- Kyle's words, on 2026-12-08, of an app with `.tsx` and `.ts` files in one `src/`: "This feels like a code smell; I feel like we should have a cleaner organization that probably separates visual UI structure (which I imagine are most of the files ending in `tsx`) from the underlying non-UI business logic of the app". And: "I think we should develop better rules for the organization of frontend code".
+- Kyle's words, on 2026-12-08, of an app with `.tsx` and `.ts` files in one `src/`: "This feels like a code smell; I feel like we should have a cleaner organization that probably separates visual UI structure (which I imagine are most of the files ending in `tsx`) from the underlying non-UI business logic of the app". And: "I think we should develop better rules for the organization of frontend code". And, on a limit of 200 lines for a component file: "There's no specific number for how big is too big for a file; it's about the concept and complexity of the task".
 
 ## Philosophy
 
