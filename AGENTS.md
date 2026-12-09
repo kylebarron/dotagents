@@ -71,6 +71,16 @@ In a table of results (benchmarks, measurements), **bold** the cells that matter
 
 In chat replies, make every reference to a GitHub issue or PR a Markdown link to it, for example `[#580](https://github.com/developmentseed/deck.gl-raster/pull/580)`, never a bare `#580`. This includes cross-repo references such as `visgl/deck.gl#10734`. A bare `#N` doesn't link outside GitHub. If you're unsure whether a number is an issue or a PR, link `/issues/N`, which GitHub redirects to the PR. On GitHub itself (issue and PR text), a bare `#N` already links within the same repo.
 
+## Linking Code in GitHub Posts
+
+**In issues, PRs and comments, link to lines of code with a bare permalink on its own line whenever GitHub renders it as a code snippet.** GitHub then shows the lines in the post. It renders a snippet when all of these hold:
+
+- The URL is a permalink to a commit, not to a branch, with a line or a range of lines: `https://github.com/<owner>/<repo>/blob/<commit SHA>/<path>#L10-L20`. For a Markdown file, also add `?plain=1` before the `#`, so that the link opens on the lines and not on the rendered page.
+- The code is in the repository of the issue or PR. In any other repository, GitHub shows the plain URL.
+- The URL is bare. A Markdown link with text, such as `[L10](…)`, stays a link.
+
+A bare permalink inside a sentence still renders as a block and cuts the sentence in two, so put it on a line of its own, after the sentence that introduces it. Where GitHub does not render a snippet, write a Markdown link with text. Checked on 2026-12-09 with `gh api markdown` in `gfm` mode, with the repository as `context`. Kyle's words, on 2026-12-09: "issues/PRs should use bare permalinks whenever github will render them as inline code".
+
 ## Media in GitHub Posts
 
 GitHub doesn't render videos inside comments, only GIFs and images. Make a screencast meant for a GitHub issue, PR or comment a GIF, not an MP4.
