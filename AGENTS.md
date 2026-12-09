@@ -21,6 +21,16 @@ These are Kyle Barron's instructions for every coding agent, in every project.
 
 Opening PRs and pushing to their branches is still fine.
 
+## Releasing, Closing and Deleting
+
+**Kyle does each action that publishes, closes or deletes.** Prepare the work up to that step, check it, and give him the command or the link.
+
+- **Never close or reopen a PR or an issue.** For a cleanup, give him the list, with a reason for each item. Write `Closes #N` in a PR, so that his merge closes the issue or the PR that it replaces.
+- **Never make a release, publish a package, or push a tag.**
+- **Never delete a branch, a tag, a PR or an issue.** On his computer, remove only the files that you made yourself.
+- **Do not say that you will do one of these actions later,** and do not start a watcher that does it. Watch and report. The action is his.
+- Kyle's words, on 2026-11-23: "In general, any security conscious actions, like pushing, deleting, releasing, merging, etc. I should do all of those myself. Don't do anything like that yourself". On a push of a feature branch, the same day: "you can do git push to any branch other than main", and "anything on main should be my explicit choice". On 2026-11-21, after an agent closed ten superseded PRs: "in general please let me close PRs, just as I want to merge PRs."
+
 ## Attribution of Public Text (MANDATORY)
 
 **ALWAYS state that an agent is the author of any publicly visible text posted under Kyle's name.** This covers GitHub issues, issue and PR comments, PR descriptions, PR reviews, discussions, and any other external post.
