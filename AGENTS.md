@@ -22,7 +22,7 @@ These are Kyle Barron's instructions for every coding agent, in every project.
 
 - Get the PR ready: pushed, checks green, and description up to date.
 - Then tell him it's ready to merge.
-- **Mark a PR as a draft while a change to it is in work.** When a review comment or a finding leads to a new commit, convert the PR to a draft before the work starts. Mark it ready for review again when the commit is pushed, the checks are green and the description is up to date. A PR that shows as ready is ready to merge. Kyle's words, on 2026-12-09: "it would be nice to put the PR into draft mode while the agent is working on a new commit, and take it out of draft mode when the commit is pushed and the PR is ready for merge. Otherwise I could've missed the fact that the PR was not merge ready".
+- **Mark a PR as a draft while a change to it is in work.** When a review comment or a finding leads to a new commit, convert the PR to a draft before the work starts. Mark it ready for review again when the commit is pushed, the checks are green and the description is up to date. A PR that shows as ready is ready to merge. In a public repository, while Kyle reviews at the same time, the PR is ready for review again when the commit is pushed: see "Pace of Work". Kyle's words, on 2026-12-09: "it would be nice to put the PR into draft mode while the agent is working on a new commit, and take it out of draft mode when the commit is pushed and the PR is ready for merge. Otherwise I could've missed the fact that the PR was not merge ready".
 
 Opening PRs and pushing to their branches is still fine.
 
@@ -55,6 +55,13 @@ Opening PRs and pushing to their branches is still fine.
 
 - **When Kyle comments on a PR, reply to him on the PR, in each comment's own thread.** Say what changed and link the commit, or answer the question there. Every reply follows the attribution rule above. Summarize in chat as well.
 - **Answer a review question on the review thread, not with a comment in the code.** When Kyle asks a question about a line in a pull request review, reply on that thread. Do not add a code comment only because he asked. Add a code comment when he asks for one, or when the code is wrong or misleading without it. His words, on 2026-11-21: "We don't need to add a comment for every little question I have".
+
+## Pace of Work
+
+- **When Kyle works with the agent at the same time, do not hold his review.** He reviews one item after another, and each minute that he waits for the agent is lost review time. For a change that he asks for in a review: make the change, run only the fast checks that it touches (the formatter, the linter, the one test), push, and answer, in a few minutes. Do the slow work that the change makes necessary after the push, such as a run of each test or new screenshots, and say that it is still in work. Do first what he waits for.
+- **In a public repository, push before the full local run.** CI is free there, so CI does the full check. The PR is ready for review again when the commit is pushed, and its CI shows when it is ready to merge. Watch the CI, and tell him at once when it fails. In a private repository, where CI minutes cost money, the rule of the project decides.
+- **When Kyle is away, take the time to make the work right.** When he tells the agent to work while he is gone, nothing waits for a fast answer. Run each check, review the work, and have it complete when he returns.
+- Kyle's words, on 2026-12-11, of a change of ten lines that held his review for ten minutes: "for any public repo, you should feel free to push before running all checks locally". And: "whenever I'm working synchronously with you, I want to be able to keep reviewing things, bang bang bang, to be able to make the best use of my review time. Whenever it's asynchronous, whenever I tell you to work on things while I'm gone, then feel free to take your time to make things perfect until I return."
 
 ## Auto-closing Issues and PRs from a PR
 
