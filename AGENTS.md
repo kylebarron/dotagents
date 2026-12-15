@@ -133,7 +133,6 @@ When the model of the session is Claude Fable, start each background agent or su
 - **Every Python environment is a uv project with `pyproject.toml` and `uv.lock`.** Run things in it with `uv run`.
 - **In a project that has Python tooling already, write a helper script or a build script in Python,** and not in JavaScript. A hook of the package manager can run it with `uv run --script`. In a project that has only JavaScript, a script in JavaScript is fine, because it needs no second toolchain. A script or a test that is closely connected with JavaScript or TypeScript code is TypeScript, also in a project that has Python: for example, a browser test of a page that uses the types of the page. Kyle's words, on 2026-12-08, of a `.mjs` script in a project with Rust, Python and JavaScript: "I'd generally prefer that these kind of scripts are in Python rather than JS". And of a rule for every project: "Sometimes it's simplest for a JS project to have a JS based script". And of a browser test of a page: "that's an example of something that should be in typescript because it's intricately connected with something that's already in JS/TS".
 - **Give each Python function type hints, but not a test function.** Annotate each argument and the return type. A helper of the tests has type hints. Kyle's words, on 2026-11-25: "All Python functions should have type hints", and then: "test functions are the primary if not only type of function in the codebase that doesn't need a type declared".
-- Kyle's instruction, 2026-11-22: "you must always use https://peps.python.org/pep-0723/ for any one-off python scripts. they must always contain the libraries that the script uses ... For any python environment it must always use uv with `pyproject.toml` and `uv.lock`."
 
 ## Every Language
 
@@ -228,50 +227,17 @@ These rules are for the code of a web page or an app, such as an example, a play
 
 ## Process
 
-### 1. Planning & Staging
-
-Break complex work into 3-5 stages. Document in `IMPLEMENTATION_PLAN.md`:
-
-```markdown
-## Stage N: [Name]
-**Goal**: [Specific deliverable]
-**Success Criteria**: [Testable outcomes]
-**Tests**: [Specific test cases]
-**Status**: [Not Started|In Progress|Complete]
-```
-- Update status as you progress
-- Remove file when all stages are done
-
-### 2. Implementation Flow
+### 1. Implementation Flow
 
 1. **Understand** - Study existing patterns in codebase
 2. **Test** - Write test first (red)
 3. **Implement** - Minimal code to pass (green)
 4. **Refactor** - Clean up with tests passing
-5. **Commit** - With clear message linking to plan
+5. **Commit** - With a clear message
 
-### 3. When Stuck (After 3 Attempts)
+### 2. When Stuck
 
-**CRITICAL**: Maximum 3 attempts per issue, then STOP.
-
-1. **Document what failed**:
-   - What you tried
-   - Specific error messages
-   - Why you think it failed
-
-2. **Research alternatives**:
-   - Find 2-3 similar implementations
-   - Note different approaches used
-
-3. **Question fundamentals**:
-   - Is this the right abstraction level?
-   - Can this be split into smaller problems?
-   - Is there a simpler approach entirely?
-
-4. **Try different angle**:
-   - Different library/framework feature?
-   - Different architectural pattern?
-   - Remove abstraction instead of adding?
+After three failed attempts at the same issue, stop repeating the approach. Write down what you tried, the exact errors, and why you think it failed. Then try a different approach, or ask Kyle.
 
 ## Technical Standards
 
@@ -292,7 +258,6 @@ Break complex work into 3-5 stages. Document in `IMPLEMENTATION_PLAN.md`:
 
 - **Before committing**:
   - Run formatters/linters
-  - Self-review changes
   - Ensure commit message explains "why"
 
 - **Minimize the diff**: all else equal, choose the change with the smallest diff against the existing code, so it's easier to review. For example, add a branch (such as an early return) next to existing code rather than rewriting the code around it.
@@ -334,7 +299,7 @@ When multiple valid approaches exist, choose based on:
 
 ### Learning the Codebase
 
-- Find 3 similar features/components
+- Read how the codebase does similar features before you add one
 - Identify common patterns and conventions
 - Use same libraries/utilities when possible
 - Follow existing test patterns
@@ -371,14 +336,8 @@ When multiple valid approaches exist, choose based on:
 
 ## Important Reminders
 
-**NEVER**:
-- Use `--no-verify` to bypass commit hooks
-- Disable tests instead of fixing them
-- Commit code that doesn't compile
-- Make assumptions - verify with existing code
-
-**ALWAYS**:
-- Commit working code incrementally
-- Update plan documentation as you go
-- Learn from existing implementations
-- Stop after 3 failed attempts and reassess
+- Do not use `--no-verify` to bypass commit hooks.
+- Fix a failing test; do not disable it.
+- Do not commit code that does not compile.
+- Check an assumption against the existing code before you rely on it.
+- Commit working code in small steps.
