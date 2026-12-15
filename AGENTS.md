@@ -266,6 +266,7 @@ After three failed attempts at the same issue, stop repeating the approach. Writ
 
 - Docstrings and comments are as concise and to the point as possible: what the thing is, and the one rule a caller needs. No decision history, no narrative of why a change was made, no measurements: the PR and `git blame` carry that for a future reader. When context is needed, link to it (`See #815`, an issue, a spec) instead of restating it.
 - Never mention a private or closed repository in code, docstrings, READMEs or other published text.
+- **Point to a pull request, and not to a branch.** In a doc, a spec, a comment or a description, refer to work by its PR, or by a commit, and not by the name of its branch. A branch is deleted after its merge, and a PR keeps its number. Kyle's words, on 2026-11-16: "We should point to PRs, not branches. Branches are easily deleted while github PRs are more long term with stable identifiers."
 - **Do not write what a reader of the language expects already,** such as that a comparison gives a boolean, how an object behaves in Python, or what the name of an argument says. Kyle's words, on 2026-11-30: "I'm not sure we need these sentences. That's how you would normally expect Python objects to work, right?"
 - **Write "row-major order (C order)",** and not "row-major" alone. Kyle's words, on 2026-11-23: "when you say row-major you should also say C-order".
 
