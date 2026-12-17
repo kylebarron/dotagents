@@ -129,6 +129,16 @@ On macOS, never bring the automated browser to the front. Every foreground tab o
 
 When the model of the session is Claude Fable, start each background agent or subagent on Claude Opus, unless Kyle names another model. In Claude Code, pass `model: "opus"` to the Agent tool, and to each agent of a workflow. A fork keeps the model of the session, so do not use a fork for background work. Kyle's words, on 2026-12-08: "whenever using Fable, background agents should be made with Opus unless otherwise specified".
 
+## Shell Output
+
+The output of each command stays in the context of the agent until the end of the session. Kyle asked for these rules on 2026-12-17, after one long session spent 43% of its context on shell output.
+
+- **Ask for the answer, and not for the material.** Use `grep -n`, `sed -n 'A,Bp'`, `jq` or `--jq`, and not `cat` of a whole file. Read a file one time, and then only the lines that changed.
+- **Make a check quiet when it passes.** Write its full output to a file in the scratchpad, and print the result line, or the failures when it fails: `cmd > log 2>&1 && tail -1 log || grep -E "^(E |FAILED|error)" log`. The rule to read the whole result of a check still holds: the file has it.
+- **Limit an output of unknown size** with `head -c 4000`, and cut long lines with `cut -c1-200`.
+- **Do not print again what is in the context already,** such as a file that you just wrote or a diff that you just made.
+- **Give work with much output to a subagent,** such as a search through a large codebase or a long log, and ask for a short report.
+
 ## Python
 
 - **One-off scripts use PEP 723 inline script metadata** (https://peps.python.org/pep-0723/): a `# /// script` block with `requires-python` and every library the script imports, run with `uv run --script`. Not `uv run --with`, `uv venv` + `uv pip install`, or pip.
