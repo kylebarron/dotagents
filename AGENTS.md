@@ -91,7 +91,7 @@ In every other case, such as code in another repository, write a Markdown link w
 
 ## Media in GitHub Posts
 
-GitHub doesn't render videos inside comments, only GIFs and images. Make a screencast meant for a GitHub issue, PR or comment a GIF, not an MP4.
+GitHub shows a video as a player in a description or in a comment, where the file is an upload with `--attach` (see below). So a screencast can be an MP4, a MOV or a WebM, and it need not be a GIF. Kyle's words, on 2026-12-18: "A comment can display a video too".
 
 **Put screenshots or a screencast in the description of each PR that changes something visual.** Show what the PR makes, in each state that it changes, such as a wide and a narrow width, or an error. Where the PR changes a view that exists, show the view before it too. Take the images from the running app at the commit of the PR, and in a stack, from the commit of each PR, not from the top. Kyle's words, on 2026-12-08: "for any PR that touches something visual, we always want to include relevant screenshots or screencasts in the PR description".
 
@@ -103,7 +103,7 @@ GitHub doesn't render videos inside comments, only GIFs and images. Make a scree
 - For a PR that exists, read its description first and change that text. Do not write an old file over it.
 - An image that is in the description as a URL needs no new upload. After a push, upload only the images that changed.
 - `gh pr comment` and `gh issue comment` have `--attach` too.
-- Checked on 2026-12-18 in a public repository, with version 2.105.0. Where `--attach` is not there, or an upload fails, do not try another way to host the files: use the placeholders below, and say so.
+- Checked on 2026-12-18 in a public repository, with version 2.105.0, for an image in a description and a video in a comment. Where `--attach` is not there, or an upload fails, do not try another way to host the files: use the placeholders below, and say so.
 
 **A pull request artifact is for a report that is more than the description,** such as a walkthrough or the results of a test. It is a Markdown report with images or videos in the Artifacts tab of the PR, a public preview of GitHub. Publish one with the `gh-pr-artifact` extension, where it is installed: `gh pr-artifact publish <URL of the PR> --name <name> --body-file report.md --attach <file>`. The report is public text, so it has the note and the footer of "Attribution of Public Text". A publish with the same name makes a new version of the same artifact. After a push, GitHub shows the artifact as "Outdated": publish again, or move it to the new head with `gh pr-artifact edit <URL of the PR> <name> --commit <full commit>`. Do not publish an artifact only to show screenshots: the description is the place for them.
 
