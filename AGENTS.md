@@ -175,6 +175,7 @@ These rules are from Kyle's reviews of Rust code. A rule of the project comes fi
 - **Call `expect` or `unwrap` only where a failure shows a broken invariant of the code.** Return a runtime error or a user error to the caller, such as the error of an encoder, a parser or I/O. Kyle's words, on 2026-11-20: "using .expect() or .unwrap() for internal errors is acceptable when a failure indicates a broken code invariant rather than a runtime or user error."
 - **Prefer a method of `Option` or `Result` to a `match` on it,** such as `unwrap_or_else`, where it reads cleaner.
 - **Keep each dependency list of a `Cargo.toml` in alphabetical order.**
+- **Give a type of a binding the name of the core type that it converts to or from, with the prefix of the binding,** such as `Py` for pyo3 or `Js` for wasm-bindgen: `PyDataType` for `DataType`. Write a `From` impl between the two. This is also for a type that the other language does not see as a class. A reader of the binding then knows which core type each value is. Kyle's words, on 2026-12-18: "the Python bindings should have a 1:1 correspondence with terms and elements from the Rust core".
 - **In pyo3, return a Rust type and let pyo3 convert it.** Make a pyo3 type by hand only where the conversion gives another Python type than the one that you want, and say why in a `//` comment. Kyle's words, on 2026-11-21: "In general we should always use the built-in serialization for cleanliness instead of manual conversions into pyo3 types."
 
 ## Design
