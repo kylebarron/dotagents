@@ -95,26 +95,19 @@ GitHub doesn't render videos inside comments, only GIFs and images. Make a scree
 
 **Put screenshots or a screencast in the description of each PR that changes something visual.** Show what the PR makes, in each state that it changes, such as a wide and a narrow width, or an error. Where the PR changes a view that exists, show the view before it too. Take the images from the running app at the commit of the PR, and in a stack, from the commit of each PR, not from the top. Kyle's words, on 2026-12-08: "for any PR that touches something visual, we always want to include relevant screenshots or screencasts in the PR description".
 
-**Put the media of a PR into its description yourself, through a pull request artifact.** An artifact is a Markdown report with images or videos, which GitHub keeps in the Artifacts tab of the PR. A publish uploads each file to GitHub, and the files are not in the repository.
+**Put the media of a PR into its description yourself, with `--attach`.** `gh pr create` and `gh pr edit` upload an image or a video to GitHub, from version 2.103 of the GitHub CLI. The files are not in the repository.
 
-1. Write the report as a Markdown file that refers to each image by its local path. It is public text, so it starts with the note and ends with the footer of "Attribution of Public Text".
-2. Publish it with the `gh-pr-artifact` extension of the GitHub CLI (`github/gh-pr-artifact`):
+1. In the description, refer to each file by its local path, with alt text: `![The map at a width of 1440 px](./map-1440.png)`.
+2. Give each file to `--attach`: `gh pr edit <number> --body-file body.md --attach ./map-1440.png`. The command uploads the file, and writes the URL of the upload in place of the local path. The URL has the form `https://github.com/user-attachments/assets/...`.
 
-   ```
-   gh pr-artifact publish <URL of the PR> --name screenshots --body-file report.md \
-     --attach wide.png --attach narrow.png
-   ```
+- For a PR that exists, read its description first and change that text. Do not write an old file over it.
+- An image that is in the description as a URL needs no new upload. After a push, upload only the images that changed.
+- `gh pr comment` and `gh issue comment` have `--attach` too.
+- Checked on 2026-12-18 in a public repository, with version 2.105.0. Where `--attach` is not there, or an upload fails, do not try another way to host the files: use the placeholders below, and say so.
 
-3. Read the report back: `gh pr-artifact view <URL of the PR> <number> --json body --jq .body`. Each local path is now a URL of the form `https://github.com/user-attachments/assets/...`. Use these URLs for the images in the description of the PR, in the section on the visual change, and link the artifact there too.
+**A pull request artifact is for a report that is more than the description,** such as a walkthrough or the results of a test. It is a Markdown report with images or videos in the Artifacts tab of the PR, a public preview of GitHub. Publish one with the `gh-pr-artifact` extension, where it is installed: `gh pr-artifact publish <URL of the PR> --name <name> --body-file report.md --attach <file>`. The report is public text, so it has the note and the footer of "Attribution of Public Text". A publish with the same name makes a new version of the same artifact. After a push, GitHub shows the artifact as "Outdated": publish again, or move it to the new head with `gh pr-artifact edit <URL of the PR> <name> --commit <full commit>`. Do not publish an artifact only to show screenshots: the description is the place for them.
 
-- Use one name for each PR, such as `screenshots`. A publish with the same name makes a new version of the same artifact. It uploads each file again and gives new URLs, so write the new URLs into the description after each publish.
-- An artifact belongs to a commit, which is the head of the PR by default. In a stack, give `--commit` the full commit of each PR.
-- After each push, bring the artifact to the new head, or GitHub shows it as "Outdated". Where the push changes what the images show, publish again. Where it does not, move the artifact with `gh pr-artifact edit <URL of the PR> screenshots --commit <full commit>`, which keeps the URLs of the images.
-- An artifact can have a video (MP4, MOV or WebM), which a comment cannot. An image is 10 MB at most.
-- Read `gh pr-artifact --help` before the first use in a session.
-- Pull request artifacts are a public preview. Checked on 2026-12-18 in a public repository, with version 0.5.1 of the extension: the publish, the second version, and an image of the artifact in a PR description. Where the extension is not installed, or a publish fails, do not install it and do not try another way to host the files: use the placeholders below, and say so.
-
-**Where no artifact can be published, Kyle adds the media to a description himself.** Write the section of the description with a placeholder for each image, which names its file. Make each placeholder a GitHub alert of its own, of the type `[!CAUTION]`, which is red, so that he sees at a glance where each image goes:
+**Where an upload is not possible, Kyle adds the media to a description himself.** Write the section of the description with a placeholder for each image, which names its file. Make each placeholder a GitHub alert of its own, of the type `[!CAUTION]`, which is red, so that he sees at a glance where each image goes:
 
 ```
 > [!CAUTION]
