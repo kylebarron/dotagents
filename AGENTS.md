@@ -95,14 +95,29 @@ GitHub doesn't render videos inside comments, only GIFs and images. Make a scree
 
 **Put screenshots or a screencast in the description of each PR that changes something visual.** Show what the PR makes, in each state that it changes, such as a wide and a narrow width, or an error. Where the PR changes a view that exists, show the view before it too. Take the images from the running app at the commit of the PR, and in a stack, from the commit of each PR, not from the top. Kyle's words, on 2026-12-08: "for any PR that touches something visual, we always want to include relevant screenshots or screencasts in the PR description".
 
-**Kyle adds the media to a description himself.** Write the section of the description with a placeholder for each image, which names its file. Make each placeholder a GitHub alert of its own, of the type `[!CAUTION]`, which is red, so that he sees at a glance where each image goes:
+**Publish the media of a PR as a pull request artifact.** GitHub keeps a Markdown report with its images and videos in the Artifacts tab of the PR, and the files are not in the repository. Write the report as a Markdown file that refers to each image by its local path, and publish it with the `gh-pr-artifact` extension of the GitHub CLI (`github/gh-pr-artifact`):
+
+```
+gh pr-artifact publish <URL of the PR> --name screenshots --body-file report.md \
+  --attach wide.png --attach narrow.png
+```
+
+- The report is public text, so it starts with the note and ends with the footer of "Attribution of Public Text".
+- Use one name for each PR, such as `screenshots`. A publish with the same name makes a new version of the artifact, and not a second artifact.
+- An artifact belongs to a commit, which is the head of the PR by default. In a stack, give `--commit` the full commit of each PR. Publish again after each push that changes what the images show.
+- An artifact can have a video (MP4, MOV or WebM), which a comment cannot. An image is 10 MB at most.
+- Link the artifact from the description of the PR, in the section on the visual change.
+- Read `gh pr-artifact --help` before the first use in a session.
+- Pull request artifacts are a public preview (2026-12), which Kyle enables for his account. Where the extension is not installed, or a publish fails, do not install it and do not try another way to host the files: use the placeholders below, and say so.
+
+**Where no artifact can be published, Kyle adds the media to a description himself.** Write the section of the description with a placeholder for each image, which names its file. Make each placeholder a GitHub alert of its own, of the type `[!CAUTION]`, which is red, so that he sees at a glance where each image goes:
 
 ```
 > [!CAUTION]
 > **Screenshot placeholder:** `map-1440.png`
 ```
 
-Put the files in one folder for each PR, on his computer, and give him the path. Do not commit media to the repository, also not on a branch of its own, and do not host it on another service. Kyle's words, on 2026-12-08: "I'd prefer to manually add media to PR descriptions myself (filling in placeholders) rather than have a dummy branch. That way the media isn't stored in the git repo". And on 2026-12-11: "can you use a bigger admonition for the screenshot placeholders so I can easily see at a glance where they are?"
+Put the files in one folder for each PR, on his computer, and give him the path. Do not commit media to the repository, also not on a branch of its own, and do not host it on another service. His words on pull request artifacts, on 2026-12-18: "That might mean that I can stop dragging in screenshots into PRs by hand." Kyle's words, on 2026-12-08: "I'd prefer to manually add media to PR descriptions myself (filling in placeholders) rather than have a dummy branch. That way the media isn't stored in the git repo". And on 2026-12-11: "can you use a bigger admonition for the screenshot placeholders so I can easily see at a glance where they are?"
 
 ## Reports and Write-ups
 
