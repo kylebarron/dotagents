@@ -95,20 +95,23 @@ GitHub doesn't render videos inside comments, only GIFs and images. Make a scree
 
 **Put screenshots or a screencast in the description of each PR that changes something visual.** Show what the PR makes, in each state that it changes, such as a wide and a narrow width, or an error. Where the PR changes a view that exists, show the view before it too. Take the images from the running app at the commit of the PR, and in a stack, from the commit of each PR, not from the top. Kyle's words, on 2026-12-08: "for any PR that touches something visual, we always want to include relevant screenshots or screencasts in the PR description".
 
-**Publish the media of a PR as a pull request artifact.** GitHub keeps a Markdown report with its images and videos in the Artifacts tab of the PR, and the files are not in the repository. Write the report as a Markdown file that refers to each image by its local path, and publish it with the `gh-pr-artifact` extension of the GitHub CLI (`github/gh-pr-artifact`):
+**Put the media of a PR into its description yourself, through a pull request artifact.** An artifact is a Markdown report with images or videos, which GitHub keeps in the Artifacts tab of the PR. A publish uploads each file to GitHub, and the files are not in the repository.
 
-```
-gh pr-artifact publish <URL of the PR> --name screenshots --body-file report.md \
-  --attach wide.png --attach narrow.png
-```
+1. Write the report as a Markdown file that refers to each image by its local path. It is public text, so it starts with the note and ends with the footer of "Attribution of Public Text".
+2. Publish it with the `gh-pr-artifact` extension of the GitHub CLI (`github/gh-pr-artifact`):
 
-- The report is public text, so it starts with the note and ends with the footer of "Attribution of Public Text".
-- Use one name for each PR, such as `screenshots`. A publish with the same name makes a new version of the artifact, and not a second artifact.
+   ```
+   gh pr-artifact publish <URL of the PR> --name screenshots --body-file report.md \
+     --attach wide.png --attach narrow.png
+   ```
+
+3. Read the report back: `gh pr-artifact view <URL of the PR> <number> --json body --jq .body`. Each local path is now a URL of the form `https://github.com/user-attachments/assets/...`. Use these URLs for the images in the description of the PR, in the section on the visual change, and link the artifact there too.
+
+- Use one name for each PR, such as `screenshots`. A publish with the same name makes a new version of the same artifact. It uploads each file again and gives new URLs, so write the new URLs into the description after each publish.
 - An artifact belongs to a commit, which is the head of the PR by default. In a stack, give `--commit` the full commit of each PR. Publish again after each push that changes what the images show.
 - An artifact can have a video (MP4, MOV or WebM), which a comment cannot. An image is 10 MB at most.
-- Link the artifact from the description of the PR, in the section on the visual change.
 - Read `gh pr-artifact --help` before the first use in a session.
-- Pull request artifacts are a public preview (2026-12), which Kyle enables for his account. Where the extension is not installed, or a publish fails, do not install it and do not try another way to host the files: use the placeholders below, and say so.
+- Pull request artifacts are a public preview. Checked on 2026-12-18 in a public repository, with version 0.5.1 of the extension: the publish, the second version, and an image of the artifact in a PR description. Where the extension is not installed, or a publish fails, do not install it and do not try another way to host the files: use the placeholders below, and say so.
 
 **Where no artifact can be published, Kyle adds the media to a description himself.** Write the section of the description with a placeholder for each image, which names its file. Make each placeholder a GitHub alert of its own, of the type `[!CAUTION]`, which is red, so that he sees at a glance where each image goes:
 
